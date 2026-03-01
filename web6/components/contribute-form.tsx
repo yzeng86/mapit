@@ -14,8 +14,9 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { ArrowLeft, CheckCircle2 } from "lucide-react";
+import { ArrowLeft, CheckCircle2, ImagePlus, X } from "lucide-react";
 import Link from "next/link";
+import Image from "next/image";
 
 export function ContributeForm() {
   const router = useRouter();
@@ -23,6 +24,9 @@ export function ContributeForm() {
   const [selectedBuildingId, setSelectedBuildingId] = useState("");
   const [selectedResource, setSelectedResource] = useState("");
   const [locationDetail, setLocationDetail] = useState("");
+  const [photoFile, setPhotoFile] = useState<File | null>(null);
+  const [photoPreview, setPhotoPreview] = useState<string | null>(null);
+  const [isUploading, setIsUploading] = useState(false);
   const [result, setResult] = useState<{
     error?: string;
     success?: boolean;
@@ -38,22 +42,80 @@ export function ContributeForm() {
   const canSubmit =
     selectedBuildingId && selectedResource && locationDetail.trim().length > 0;
 
+  function handlePhotoSelect(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    const allowedTypes = ["image/jpeg", "image/png", "image/webp", "image/gif"];
+    if (!allowedTypes.includes(file.type)) {
+      setResult({ error: "Only JPEG, PNG, WebP, and GIF images are allowed." });
+      return;
+    }
+    if (file.size > 5 * 1024 * 1024) {
+      setResult({ error: "Photo must be smaller than 5MB." });
+      return;
+    }
+
+    setPhotoFile(file);
+    setPhotoPreview(URL.createObjectURL(file));
+    setResult(null);
+  }
+
+  function removePhoto() {
+    setPhotoFile(null);
+    if (photoPreview) {
+      URL.revokeObjectURL(photoPreview);
+      setPhotoPreview(null);
+    }
+  }
+
   function handleSubmit() {
     if (!canSubmit || !selectedBuilding) return;
 
-    const formData = new FormData();
-    formData.set("building_id", selectedBuildingId);
-    formData.set("building_name", selectedBuilding.name);
-    formData.set("resource_type", selectedResource);
-    formData.set("location_detail", locationDetail.trim());
-
     startTransition(async () => {
+      setIsUploading(true);
+      let photoPath: string | undefined;
+
+      // Upload photo first if provided
+      if (photoFile) {
+        const uploadData = new FormData();
+        uploadData.set("file", photoFile);
+        try {
+          const uploadRes = await fetch("/api/upload", {
+            method: "POST",
+            body: uploadData,
+          });
+          const uploadJson = await uploadRes.json();
+          if (!uploadRes.ok) {
+            setResult({ error: uploadJson.error || "Failed to upload photo." });
+            setIsUploading(false);
+            return;
+          }
+          photoPath = uploadJson.path;
+        } catch {
+          setResult({ error: "Failed to upload photo." });
+          setIsUploading(false);
+          return;
+        }
+      }
+
+      const formData = new FormData();
+      formData.set("building_id", selectedBuildingId);
+      formData.set("building_name", selectedBuilding.name);
+      formData.set("resource_type", selectedResource);
+      formData.set("location_detail", locationDetail.trim());
+      if (photoPath) {
+        formData.set("photo_path", photoPath);
+      }
+
       const res = await submitContribution(formData);
       setResult(res);
+      setIsUploading(false);
       if (res.success) {
         setSelectedBuildingId("");
         setSelectedResource("");
         setLocationDetail("");
+        removePhoto();
       }
     });
   }
@@ -170,6 +232,52 @@ export function ContributeForm() {
             </p>
           </div>
 
+          {/* Photo upload */}
+          <div className="flex flex-col gap-2">
+            <Label className="text-sm font-semibold">
+              Photo{" "}
+              <span className="font-normal text-muted-foreground">
+                (optional)
+              </span>
+            </Label>
+
+            {photoPreview ? (
+              <div className="relative rounded-lg overflow-hidden border border-border">
+                <Image
+                  src={photoPreview}
+                  alt="Upload preview"
+                  width={600}
+                  height={400}
+                  className="w-full h-48 object-cover"
+                />
+                <button
+                  type="button"
+                  onClick={removePhoto}
+                  className="absolute top-2 right-2 bg-foreground/70 hover:bg-foreground/90 text-background rounded-full p-1 transition-colors cursor-pointer"
+                  aria-label="Remove photo"
+                >
+                  <X className="size-4" />
+                </button>
+              </div>
+            ) : (
+              <label className="flex flex-col items-center gap-2 cursor-pointer border-2 border-dashed border-border hover:border-primary/40 rounded-lg py-8 px-4 transition-colors">
+                <ImagePlus className="size-8 text-muted-foreground" />
+                <span className="text-sm text-muted-foreground">
+                  Click to upload a photo
+                </span>
+                <span className="text-xs text-muted-foreground">
+                  JPEG, PNG, WebP or GIF. Max 5MB.
+                </span>
+                <input
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp,image/gif"
+                  onChange={handlePhotoSelect}
+                  className="sr-only"
+                />
+              </label>
+            )}
+          </div>
+
           {/* Date */}
           <div className="flex flex-col gap-2">
             <Label className="text-sm font-semibold">Date</Label>
@@ -185,7 +293,11 @@ export function ContributeForm() {
             className="w-full mt-2"
             size="lg"
           >
-            {isPending ? "Submitting..." : "Submit Contribution"}
+            {isPending
+              ? isUploading
+                ? "Uploading photo..."
+                : "Submitting..."
+              : "Submit Contribution"}
           </Button>
         </div>
       </div>

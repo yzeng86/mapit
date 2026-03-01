@@ -61,6 +61,7 @@ export function CampusExplorer({ contributions }: CampusExplorerProps) {
           type: c.resource_type as ResourceType,
           location: c.location_detail,
           notes: `Contributed on ${new Date(c.contributed_at).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" })}`,
+          photo: c.photo_path ?? undefined,
         }));
 
       const allDetails = [

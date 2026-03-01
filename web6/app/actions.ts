@@ -29,12 +29,15 @@ export async function submitContribution(formData: FormData) {
     return { error: "Invalid resource type." };
   }
 
+  const photoPath = (formData.get("photo_path") as string) || undefined;
+
   try {
     insertContribution({
       building_id: buildingId,
       building_name: buildingName,
       resource_type: resourceType,
       location_detail: locationDetail.trim(),
+      photo_path: photoPath,
       contributed_at: new Date().toISOString(),
     });
   } catch (err) {

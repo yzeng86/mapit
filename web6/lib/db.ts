@@ -7,6 +7,7 @@ export interface ContributionRow {
   building_name: string;
   resource_type: string;
   location_detail: string;
+  photo_path?: string;
   contributed_at: string;
   created_at: string;
 }

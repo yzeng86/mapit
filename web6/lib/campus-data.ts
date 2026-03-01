@@ -14,6 +14,7 @@ export interface ResourceDetail {
   type: ResourceType;
   location: string;
   notes?: string;
+  photo?: string;
 }
 
 export interface Building {

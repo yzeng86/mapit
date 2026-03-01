@@ -21,7 +21,9 @@ import {
   DoorOpen,
   MapPin,
   Info,
+  Camera,
 } from "lucide-react";
+import Image from "next/image";
 
 const RESOURCE_ICONS: Record<ResourceType, React.ElementType> = {
   "gender-neutral-bathroom": Bath,
@@ -120,6 +122,17 @@ export function BuildingDetail({
                             {detail.location}
                           </span>
                         </div>
+                        {detail.photo && (
+                          <div className="mt-2.5 rounded-lg overflow-hidden border border-border">
+                            <Image
+                              src={detail.photo}
+                              alt={`Photo of ${resource.label} in ${building.name}`}
+                              width={400}
+                              height={300}
+                              className="w-full h-40 object-cover"
+                            />
+                          </div>
+                        )}
                         {detail.notes && (
                           <div className="flex items-start gap-1.5 text-sm text-muted-foreground mt-1.5">
                             <Info
