@@ -1,0 +1,115 @@
+"use client";
+
+import { Checkbox } from "@/components/ui/checkbox";
+import { RESOURCES, type ResourceType } from "@/lib/campus-data";
+import {
+  Bath,
+  Microwave,
+  DoorOpen,
+  ArrowUpFromDot,
+  Baby,
+  Volume1,
+  Droplets,
+  Plug,
+} from "lucide-react";
+
+const RESOURCE_ICONS: Record<ResourceType, React.ElementType> = {
+  "gender-neutral-bathroom": Bath,
+  microwave: Microwave,
+  "accessible-entrance": DoorOpen,
+  elevator: ArrowUpFromDot,
+  "lactation-room": Baby,
+  "quiet-space": Volume1,
+  "water-fountain": Droplets,
+  "power-outlets": Plug,
+};
+
+interface ResourceFilterProps {
+  selectedResources: ResourceType[];
+  onToggle: (resource: ResourceType) => void;
+  matchingCount: number;
+  totalCount: number;
+}
+
+export function ResourceFilter({
+  selectedResources,
+  onToggle,
+  matchingCount,
+  totalCount,
+}: ResourceFilterProps) {
+  return (
+    <aside
+      className="flex flex-col h-full"
+      aria-label="Resource filters"
+    >
+      <div className="px-6 pt-6 pb-4">
+        <h1 className="text-xl font-bold tracking-tight text-foreground text-balance">
+          UW Campus Accessibility
+        </h1>
+        <p className="text-sm text-muted-foreground mt-1 leading-relaxed">
+          Filter buildings by available resources
+        </p>
+      </div>
+
+      <div className="px-6 pb-3">
+        <div className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+          Resources
+        </div>
+      </div>
+
+      <nav className="flex-1 overflow-y-auto px-3">
+        <ul className="flex flex-col gap-1" role="list">
+          {RESOURCES.map((resource) => {
+            const Icon = RESOURCE_ICONS[resource.id];
+            const isChecked = selectedResources.includes(resource.id);
+
+            return (
+              <li key={resource.id}>
+                <label
+                  className={`flex items-center gap-3 px-3 py-2.5 rounded-lg cursor-pointer transition-colors ${
+                    isChecked
+                      ? "bg-primary/8 text-foreground"
+                      : "text-muted-foreground hover:bg-secondary hover:text-foreground"
+                  }`}
+                >
+                  <Checkbox
+                    checked={isChecked}
+                    onCheckedChange={() => onToggle(resource.id)}
+                    aria-label={`Filter by ${resource.label}`}
+                  />
+                  <Icon
+                    className={`size-4 shrink-0 ${
+                      isChecked ? "text-primary" : "text-muted-foreground"
+                    }`}
+                    aria-hidden="true"
+                  />
+                  <div className="flex flex-col min-w-0">
+                    <span className="text-sm font-medium leading-tight truncate">
+                      {resource.label}
+                    </span>
+                  </div>
+                </label>
+              </li>
+            );
+          })}
+        </ul>
+      </nav>
+
+      <div className="px-6 py-4 border-t border-border">
+        <p className="text-xs text-muted-foreground">
+          Showing{" "}
+          <span className="font-semibold text-foreground">{matchingCount}</span>{" "}
+          of {totalCount} buildings
+        </p>
+        {selectedResources.length > 0 && (
+          <button
+            onClick={() => selectedResources.forEach((r) => onToggle(r))}
+            className="mt-2 text-xs font-medium text-primary hover:text-primary/80 transition-colors cursor-pointer"
+          >
+            Clear all filters
+          </button>
+        )}
+      </div>
+    </aside>
+  );
+}
