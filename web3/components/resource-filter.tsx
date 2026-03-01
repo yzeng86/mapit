@@ -1,27 +1,22 @@
 "use client";
 
+import Link from "next/link";
 import { Checkbox } from "@/components/ui/checkbox";
+import { Button } from "@/components/ui/button";
 import { RESOURCES, type ResourceType } from "@/lib/campus-data";
 import {
   Bath,
+  Droplet,
   Microwave,
   DoorOpen,
-  ArrowUpFromDot,
-  Baby,
-  Volume1,
-  Droplets,
-  Plug,
+  Plus,
 } from "lucide-react";
 
 const RESOURCE_ICONS: Record<ResourceType, React.ElementType> = {
   "gender-neutral-bathroom": Bath,
+  "menstrual-product": Droplet,
   microwave: Microwave,
   "accessible-entrance": DoorOpen,
-  elevator: ArrowUpFromDot,
-  "lactation-room": Baby,
-  "quiet-space": Volume1,
-  "water-fountain": Droplets,
-  "power-outlets": Plug,
 };
 
 interface ResourceFilterProps {
@@ -95,20 +90,30 @@ export function ResourceFilter({
         </ul>
       </nav>
 
-      <div className="px-6 py-4 border-t border-border">
-        <p className="text-xs text-muted-foreground">
-          Showing{" "}
-          <span className="font-semibold text-foreground">{matchingCount}</span>{" "}
-          of {totalCount} buildings
-        </p>
-        {selectedResources.length > 0 && (
-          <button
-            onClick={() => selectedResources.forEach((r) => onToggle(r))}
-            className="mt-2 text-xs font-medium text-primary hover:text-primary/80 transition-colors cursor-pointer"
-          >
-            Clear all filters
-          </button>
-        )}
+      <div className="px-6 py-4 border-t border-border flex flex-col gap-3">
+        <Button asChild className="w-full gap-2" size="sm">
+          <Link href="/contribute">
+            <Plus className="size-4" aria-hidden="true" />
+            Add New Info
+          </Link>
+        </Button>
+        <div>
+          <p className="text-xs text-muted-foreground">
+            Showing{" "}
+            <span className="font-semibold text-foreground">
+              {matchingCount}
+            </span>{" "}
+            of {totalCount} buildings
+          </p>
+          {selectedResources.length > 0 && (
+            <button
+              onClick={() => selectedResources.forEach((r) => onToggle(r))}
+              className="mt-2 text-xs font-medium text-primary hover:text-primary/80 transition-colors cursor-pointer"
+            >
+              Clear all filters
+            </button>
+          )}
+        </div>
       </div>
     </aside>
   );

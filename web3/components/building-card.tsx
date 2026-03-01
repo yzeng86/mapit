@@ -8,38 +8,44 @@ import {
 } from "@/lib/campus-data";
 import {
   Bath,
+  Droplet,
   Microwave,
   DoorOpen,
-  ArrowUpFromDot,
-  Baby,
-  Volume1,
-  Droplets,
-  Plug,
   Info,
 } from "lucide-react";
 
 const RESOURCE_ICONS: Record<ResourceType, React.ElementType> = {
   "gender-neutral-bathroom": Bath,
+  "menstrual-product": Droplet,
   microwave: Microwave,
   "accessible-entrance": DoorOpen,
-  elevator: ArrowUpFromDot,
-  "lactation-room": Baby,
-  "quiet-space": Volume1,
-  "water-fountain": Droplets,
-  "power-outlets": Plug,
 };
 
 interface BuildingCardProps {
   building: Building;
   highlightedResources: ResourceType[];
+  onClick: (building: Building) => void;
 }
 
 export function BuildingCard({
   building,
   highlightedResources,
+  onClick,
 }: BuildingCardProps) {
   return (
-    <article className="bg-card border border-border rounded-xl p-5 transition-shadow hover:shadow-md">
+    <article
+      className="bg-card border border-border rounded-xl p-5 transition-all hover:shadow-md hover:border-primary/30 cursor-pointer active:scale-[0.99]"
+      onClick={() => onClick(building)}
+      role="button"
+      tabIndex={0}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          onClick(building);
+        }
+      }}
+      aria-label={`View details for ${building.name}`}
+    >
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <div className="flex items-center gap-2">

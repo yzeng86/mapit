@@ -1,7 +1,6 @@
 "use client";
 
 import { BuildingCard } from "@/components/building-card";
-import { UserLocation } from "@/components/user-location";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import type { Building, ResourceType } from "@/lib/campus-data";
 import { Building2 } from "lucide-react";
@@ -9,18 +8,16 @@ import { Building2 } from "lucide-react";
 interface BuildingListProps {
   buildings: Building[];
   selectedResources: ResourceType[];
+  onBuildingClick: (building: Building) => void;
 }
 
 export function BuildingList({
   buildings,
   selectedResources,
+  onBuildingClick,
 }: BuildingListProps) {
   return (
     <div className="flex flex-col h-full">
-      <div className="px-6 pt-6 pb-4">
-        <UserLocation />
-      </div>
-
       <ScrollArea className="flex-1 min-h-0">
         <div className="px-6 pb-6">
           {buildings.length > 0 ? (
@@ -30,6 +27,7 @@ export function BuildingList({
                   key={building.id}
                   building={building}
                   highlightedResources={selectedResources}
+                  onClick={onBuildingClick}
                 />
               ))}
             </div>

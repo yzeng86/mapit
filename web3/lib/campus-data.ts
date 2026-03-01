@@ -1,12 +1,8 @@
 export type ResourceType =
   | "gender-neutral-bathroom"
+  | "menstrual-product"
   | "microwave"
-  | "accessible-entrance"
-  | "elevator"
-  | "lactation-room"
-  | "quiet-space"
-  | "water-fountain"
-  | "power-outlets";
+  | "accessible-entrance";
 
 export interface Resource {
   id: ResourceType;
@@ -14,11 +10,18 @@ export interface Resource {
   description: string;
 }
 
+export interface ResourceDetail {
+  type: ResourceType;
+  location: string;
+  notes?: string;
+}
+
 export interface Building {
   id: string;
   name: string;
   abbreviation: string;
   resources: ResourceType[];
+  resourceDetails?: ResourceDetail[];
   notes?: string;
 }
 
@@ -29,6 +32,11 @@ export const RESOURCES: Resource[] = [
     description: "Single-stall or multi-stall gender-inclusive restrooms",
   },
   {
+    id: "menstrual-product",
+    label: "Menstrual Products",
+    description: "Free or accessible menstrual product dispensers",
+  },
+  {
     id: "microwave",
     label: "Microwaves",
     description: "Publicly accessible microwave ovens",
@@ -37,31 +45,6 @@ export const RESOURCES: Resource[] = [
     id: "accessible-entrance",
     label: "Accessible Entrances",
     description: "Wheelchair-accessible building entrances",
-  },
-  {
-    id: "elevator",
-    label: "Elevators",
-    description: "Accessible elevator service between floors",
-  },
-  {
-    id: "lactation-room",
-    label: "Lactation Rooms",
-    description: "Private rooms for nursing or pumping",
-  },
-  {
-    id: "quiet-space",
-    label: "Quiet Spaces",
-    description: "Designated low-stimulation areas",
-  },
-  {
-    id: "water-fountain",
-    label: "Water Bottle Filling Stations",
-    description: "Accessible water fountain and bottle refill stations",
-  },
-  {
-    id: "power-outlets",
-    label: "Charging Stations",
-    description: "Public power outlets and device charging areas",
   },
 ];
 
