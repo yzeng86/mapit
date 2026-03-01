@@ -16,7 +16,7 @@ import {
 } from "@/components/ui/select";
 import { ArrowLeft, CheckCircle2, ImagePlus, X } from "lucide-react";
 import Link from "next/link";
-import Image from "next/image";
+
 
 export function ContributeForm() {
   const router = useRouter();
@@ -243,11 +243,10 @@ export function ContributeForm() {
 
             {photoPreview ? (
               <div className="relative rounded-lg overflow-hidden border border-border">
-                <Image
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
                   src={photoPreview}
                   alt="Upload preview"
-                  width={600}
-                  height={400}
                   className="w-full h-48 object-cover"
                 />
                 <button

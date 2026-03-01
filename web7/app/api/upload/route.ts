@@ -41,7 +41,7 @@ export async function POST(request: NextRequest) {
     const buffer = Buffer.from(await file.arrayBuffer());
     fs.writeFileSync(filePath, buffer);
 
-    return NextResponse.json({ path: `/uploads/${filename}` });
+    return NextResponse.json({ path: `/api/uploads/${filename}` });
   } catch {
     return NextResponse.json(
       { error: "Failed to upload file." },
