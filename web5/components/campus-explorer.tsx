@@ -33,7 +33,7 @@ export function CampusExplorer({ contributions }: CampusExplorerProps) {
     );
   }, []);
 
-  // Merge contributions from Supabase into the static building list
+  // Merge contributions from the database into the static building list
   const enrichedBuildings = useMemo(() => {
     const contributionsByBuilding = new Map<string, Contribution[]>();
     for (const c of contributions) {

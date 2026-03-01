@@ -1,17 +1,13 @@
 "use server";
 
-import { createClient } from "@/lib/supabase/server";
+import {
+  getAllContributions,
+  insertContribution,
+  type ContributionRow,
+} from "@/lib/db";
 import { revalidatePath } from "next/cache";
 
-export interface Contribution {
-  id: string;
-  building_id: string;
-  building_name: string;
-  resource_type: string;
-  location_detail: string;
-  contributed_at: string;
-  created_at: string;
-}
+export type Contribution = ContributionRow;
 
 export async function submitContribution(formData: FormData) {
   const buildingId = formData.get("building_id") as string;
@@ -33,17 +29,16 @@ export async function submitContribution(formData: FormData) {
     return { error: "Invalid resource type." };
   }
 
-  const supabase = await createClient();
-
-  const { error } = await supabase.from("contributions").insert({
-    building_id: buildingId,
-    building_name: buildingName,
-    resource_type: resourceType,
-    location_detail: locationDetail.trim(),
-    contributed_at: new Date().toISOString(),
-  });
-
-  if (error) {
+  try {
+    insertContribution({
+      building_id: buildingId,
+      building_name: buildingName,
+      resource_type: resourceType,
+      location_detail: locationDetail.trim(),
+      contributed_at: new Date().toISOString(),
+    });
+  } catch (err) {
+    console.error("[v0] Failed to insert contribution:", err);
     return { error: "Failed to submit contribution. Please try again." };
   }
 
@@ -52,16 +47,10 @@ export async function submitContribution(formData: FormData) {
 }
 
 export async function getContributions(): Promise<Contribution[]> {
-  const supabase = await createClient();
-
-  const { data, error } = await supabase
-    .from("contributions")
-    .select("*")
-    .order("contributed_at", { ascending: false });
-
-  if (error) {
+  try {
+    return getAllContributions();
+  } catch (err) {
+    console.error("[v0] Failed to read contributions:", err);
     return [];
   }
-
-  return (data ?? []) as Contribution[];
 }
