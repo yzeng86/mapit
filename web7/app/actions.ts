@@ -13,6 +13,8 @@ export async function submitContribution(formData: FormData) {
   const buildingId = formData.get("building_id") as string;
   const buildingName = formData.get("building_name") as string;
   const resourceType = formData.get("resource_type") as string;
+  const customResourceName =
+    (formData.get("custom_resource_name") as string)?.trim() || "";
   const locationDetail = formData.get("location_detail") as string;
 
   if (!buildingId || !buildingName || !resourceType || !locationDetail) {
@@ -24,9 +26,16 @@ export async function submitContribution(formData: FormData) {
     "menstrual-product",
     "microwave",
     "accessible-entrance",
+    "ramp",
+    "elevator",
+    "fridge",
+    "other",
   ];
   if (!validTypes.includes(resourceType)) {
     return { error: "Invalid resource type." };
+  }
+  if (resourceType === "other" && !customResourceName) {
+    return { error: "Please specify the custom resource name." };
   }
 
   const photoPath = (formData.get("photo_path") as string) || undefined;
@@ -36,6 +45,8 @@ export async function submitContribution(formData: FormData) {
       building_id: buildingId,
       building_name: buildingName,
       resource_type: resourceType,
+      custom_resource_name:
+        resourceType === "other" ? customResourceName : undefined,
       location_detail: locationDetail.trim(),
       photo_path: photoPath,
       contributed_at: new Date().toISOString(),

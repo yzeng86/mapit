@@ -23,6 +23,7 @@ export function ContributeForm() {
   const [isPending, startTransition] = useTransition();
   const [selectedBuildingId, setSelectedBuildingId] = useState("");
   const [selectedResource, setSelectedResource] = useState("");
+  const [customResourceName, setCustomResourceName] = useState("");
   const [locationDetail, setLocationDetail] = useState("");
   const [photoFile, setPhotoFile] = useState<File | null>(null);
   const [photoPreview, setPhotoPreview] = useState<string | null>(null);
@@ -40,7 +41,10 @@ export function ContributeForm() {
   });
 
   const canSubmit =
-    selectedBuildingId && selectedResource && locationDetail.trim().length > 0;
+    selectedBuildingId &&
+    selectedResource &&
+    locationDetail.trim().length > 0 &&
+    (selectedResource !== "other" || customResourceName.trim().length > 0);
 
   function handlePhotoSelect(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
@@ -103,6 +107,9 @@ export function ContributeForm() {
       formData.set("building_id", selectedBuildingId);
       formData.set("building_name", selectedBuilding.name);
       formData.set("resource_type", selectedResource);
+      if (selectedResource === "other") {
+        formData.set("custom_resource_name", customResourceName.trim());
+      }
       formData.set("location_detail", locationDetail.trim());
       if (photoPath) {
         formData.set("photo_path", photoPath);
@@ -114,6 +121,7 @@ export function ContributeForm() {
       if (res.success) {
         setSelectedBuildingId("");
         setSelectedResource("");
+        setCustomResourceName("");
         setLocationDetail("");
         removePhoto();
       }
@@ -199,7 +207,12 @@ export function ContributeForm() {
             </Label>
             <Select
               value={selectedResource}
-              onValueChange={setSelectedResource}
+              onValueChange={(value) => {
+                setSelectedResource(value);
+                if (value !== "other") {
+                  setCustomResourceName("");
+                }
+              }}
             >
               <SelectTrigger id="resource-type" className="w-full">
                 <SelectValue placeholder="Select a resource type..." />
@@ -212,6 +225,24 @@ export function ContributeForm() {
                 ))}
               </SelectContent>
             </Select>
+            {selectedResource === "other" && (
+              <div className="mt-2">
+                <Label
+                  htmlFor="custom-resource-name"
+                  className="text-sm font-semibold"
+                >
+                  Custom Resource Name
+                </Label>
+                <Textarea
+                  id="custom-resource-name"
+                  placeholder="Describe the resource that is missing from the checklist"
+                  value={customResourceName}
+                  onChange={(e) => setCustomResourceName(e.target.value)}
+                  rows={2}
+                  className="mt-2 resize-none"
+                />
+              </div>
+            )}
           </div>
 
           {/* Location detail */}

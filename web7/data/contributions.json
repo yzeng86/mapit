@@ -1,4 +1,33 @@
 {
-  "nextId": 1,
-  "contributions": []
+  "nextId": 4,
+  "contributions": [
+    {
+      "building_id": "cse2",
+      "building_name": "Bill & Melinda Gates Center for Computer Science & Engineering",
+      "resource_type": "microwave",
+      "location_detail": "Undergraduate commons, kitchen area to the left. Needs cardkey access.",
+      "contributed_at": "2026-03-03T03:38:08.909Z",
+      "id": 1,
+      "created_at": "2026-03-03T03:38:08.910Z"
+    },
+    {
+      "building_id": "cse2",
+      "building_name": "Bill & Melinda Gates Center for Computer Science & Engineering",
+      "resource_type": "menstrual-product",
+      "location_detail": "women's bathroom to the left of the atrium from the entrance, near the undergraduate commons",
+      "contributed_at": "2026-03-03T03:39:18.161Z",
+      "id": 2,
+      "created_at": "2026-03-03T03:39:18.162Z"
+    },
+    {
+      "building_id": "cse1",
+      "building_name": "Paul G. Allen Center for Computer Science & Engineering",
+      "resource_type": "other",
+      "custom_resource_name": "Couch",
+      "location_detail": "4th floor, room 405",
+      "contributed_at": "2026-03-03T04:12:06.214Z",
+      "id": 3,
+      "created_at": "2026-03-03T04:12:06.215Z"
+    }
+  ]
 }

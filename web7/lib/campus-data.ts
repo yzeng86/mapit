@@ -2,7 +2,16 @@ export type ResourceType =
   | "gender-neutral-bathroom"
   | "menstrual-product"
   | "microwave"
-  | "accessible-entrance";
+  | "accessible-entrance"
+  | "ramp"
+  | "elevator"
+  | "fridge"
+  | "couch"
+  | "quiet-space"
+  | "dining"
+  | "vending-machine"
+  | "water-refilling-station"
+  | "other";
 
 export interface Resource {
   id: ResourceType;
@@ -13,6 +22,7 @@ export interface Resource {
 export interface ResourceDetail {
   type: ResourceType;
   location: string;
+  customLabel?: string;
   notes?: string;
   photo?: string;
 }
@@ -46,6 +56,51 @@ export const RESOURCES: Resource[] = [
     id: "accessible-entrance",
     label: "Accessible Entrances",
     description: "Wheelchair-accessible building entrances",
+  },
+  {
+    id: "ramp",
+    label: "Ramp Access",
+    description: "Ramps for wheelchair or mobility device access",
+  },
+  {
+    id: "elevator",
+    label: "Elevators",
+    description: "Elevator access for upper or lower floors",
+  },
+  {
+    id: "fridge",
+    label: "Refrigerators",
+    description: "Publicly accessible refrigerators for food storage",
+  },
+  {
+    id: "couch",
+    label: "Couches / Seating Areas",
+    description: "Comfortable seating areas for rest or socializing",
+  },
+  {
+    id: "quiet-space",
+    label: "Quiet Spaces",
+    description: "Designated quiet areas for studying, meditation, or sensory breaks",
+  },
+  {
+    id: "dining",
+    label: "Dining Options",
+    description: "Cafeteria and Dining facilities or food options",
+  },
+  {
+    id: "vending-machine",
+    label: "Vending Machines",
+    description: "Vending machines with snacks or drinks",
+  },
+  {
+    id: "water-refilling-station",
+    label: "Water Refilling Stations",
+    description: "Stations for refilling water bottles",
+  },
+  {
+    id: "other",
+    label: "Other",
+    description: "A different accessibility resource not listed above",
   },
 ];
 
