@@ -1,8 +1,10 @@
 "use client";
 
 import Link from "next/link";
+import { useDeferredValue, useMemo, useState } from "react";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { RESOURCES, type ResourceType } from "@/lib/campus-data";
 import {
   Bath,
@@ -19,7 +21,8 @@ import {
   Utensils,
   Cookie,
   GlassWater,
-} from "lucide-react";
+  } from "lucide-react";
+import { Search } from "lucide-react";
 
 const RESOURCE_ICONS: Record<ResourceType, React.ElementType> = {
   "gender-neutral-bathroom": Bath,
@@ -50,6 +53,20 @@ export function ResourceFilter({
   matchingCount,
   totalCount,
 }: ResourceFilterProps) {
+  const [resourceSearchQuery, setResourceSearchQuery] = useState("");
+  const deferredResourceSearchQuery = useDeferredValue(resourceSearchQuery);
+
+  const visibleResources = useMemo(() => {
+    const normalizedQuery = deferredResourceSearchQuery.trim().toLowerCase();
+    if (normalizedQuery.length === 0) {
+      return RESOURCES;
+    }
+
+    return RESOURCES.filter((resource) =>
+      resource.label.toLowerCase().startsWith(normalizedQuery)
+    );
+  }, [deferredResourceSearchQuery]);
+
   return (
     <aside
       className="flex flex-col h-full"
@@ -68,11 +85,25 @@ export function ResourceFilter({
         <div className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
           Resources
         </div>
+        <div className="relative mt-3">
+          <Search
+            className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
+            aria-hidden="true"
+          />
+          <Input
+            type="search"
+            value={resourceSearchQuery}
+            onChange={(e) => setResourceSearchQuery(e.target.value)}
+            placeholder="Search resources"
+            aria-label="Search resources"
+            className="h-9 border-border bg-background pl-9 text-sm"
+          />
+        </div>
       </div>
 
       <nav className="flex-1 overflow-y-auto px-3">
         <ul className="flex flex-col gap-1" role="list">
-          {RESOURCES.map((resource) => {
+          {visibleResources.map((resource) => {
             const Icon = RESOURCE_ICONS[resource.id];
             const isChecked = selectedResources.includes(resource.id);
 
@@ -111,6 +142,16 @@ export function ResourceFilter({
             );
           })}
         </ul>
+        {visibleResources.length === 0 && (
+          <div className="px-3 py-6 text-center">
+            <p className="text-sm font-medium text-foreground">
+              No resources found
+            </p>
+            <p className="mt-1 text-xs text-muted-foreground">
+              Try a different search term.
+            </p>
+          </div>
+        )}
       </nav>
 
       <div className="px-6 py-4 border-t border-border flex flex-col gap-3">
