@@ -23,6 +23,7 @@ export interface ResourceDetail {
   type: ResourceType;
   location: string;
   customLabel?: string;
+  updatedAt?: string;
   notes?: string;
   photo?: string;
 }
@@ -107,7 +108,20 @@ export const RESOURCES: Resource[] = [
 export const BUILDINGS: Building[] = [
   { id: "acc", name: "John M. Wallace Hall", abbreviation: "ACC", resources: [] },
   { id: "aer", name: "Aerospace & Engineering Research Building", abbreviation: "AER", resources: [] },
-  { id: "alb", name: "Allen Library", abbreviation: "ALB", resources: [] },
+  {
+    id: "alb",
+    name: "Allen Library",
+    abbreviation: "ALB",
+    resources: ["microwave"],
+    resourceDetails: [
+      {
+        type: "microwave",
+        location: "Ground floor cafe area near the west seating section.",
+        updatedAt: "2024-02-15T12:00:00.000Z",
+        notes: "Mock data for outdated information warning.",
+      },
+    ],
+  },
   { id: "and", name: "Anderson Hall", abbreviation: "AND", resources: [] },
   { id: "arc", name: "Architecture Hall", abbreviation: "ARC", resources: [] },
   { id: "art", name: "Art Building", abbreviation: "ART", resources: [] },
