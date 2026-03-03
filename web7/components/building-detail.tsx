@@ -19,6 +19,7 @@ import {
   Droplet,
   Microwave,
   DoorOpen,
+  AlertTriangle,
   MapPin,
   Info,
   Accessibility,
@@ -32,6 +33,7 @@ import {
   GlassWater,
 } from "lucide-react";
 
+const STALE_DETAIL_MS = 365 * 24 * 60 * 60 * 1000;
 
 const RESOURCE_ICONS: Record<ResourceType, React.ElementType> = {
   "gender-neutral-bathroom": Bath,
@@ -114,6 +116,21 @@ export function BuildingDetail({
                       (r) => r.id === detail.type
                     );
                     const Icon = RESOURCE_ICONS[detail.type];
+                    const lastUpdated =
+                      detail.updatedAt ? new Date(detail.updatedAt) : null;
+                    const isStale =
+                      lastUpdated !== null &&
+                      !Number.isNaN(lastUpdated.getTime()) &&
+                      Date.now() - lastUpdated.getTime() >= STALE_DETAIL_MS;
+                    const lastUpdatedLabel =
+                      lastUpdated !== null &&
+                      !Number.isNaN(lastUpdated.getTime())
+                        ? lastUpdated.toLocaleDateString("en-US", {
+                            year: "numeric",
+                            month: "long",
+                            day: "numeric",
+                          })
+                        : null;
                     if (!resource) return null;
 
                     return (
@@ -141,6 +158,19 @@ export function BuildingDetail({
                             {detail.location}
                           </span>
                         </div>
+                        {isStale && (
+                          <div className="mt-2 flex items-start gap-1.5 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-900">
+                            <AlertTriangle
+                              className="size-3.5 mt-0.5 shrink-0"
+                              aria-hidden="true"
+                            />
+                            <span className="leading-relaxed">
+                              This information may be outdated. Last updated{" "}
+                              {lastUpdatedLabel}. It has not been updated in
+                              over 1 year.
+                            </span>
+                          </div>
+                        )}
                         {detail.photo && (
                           <div className="mt-2.5 rounded-lg overflow-hidden border border-border">
                             {/* eslint-disable-next-line @next/next/no-img-element */}
