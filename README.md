@@ -4,7 +4,8 @@
 
 Run locally:
 ```
-cd web5
+test
+cd web7
 npm install
 npm run build
 npm start
