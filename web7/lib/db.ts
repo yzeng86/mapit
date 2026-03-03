@@ -119,7 +119,7 @@ function migrateLegacyJson(db: DatabaseSync) {
 
 export function getAllContributions(): ContributionRow[] {
   const db = getDb();
-  return db
+  const rows = db
     .prepare(`
       SELECT
         id,
@@ -135,6 +135,18 @@ export function getAllContributions(): ContributionRow[] {
       ORDER BY datetime(contributed_at) DESC, id DESC
     `)
     .all() as unknown as ContributionRow[];
+
+  return rows.map((row) => ({
+    id: row.id,
+    building_id: row.building_id,
+    building_name: row.building_name,
+    resource_type: row.resource_type,
+    custom_resource_name: row.custom_resource_name ?? undefined,
+    location_detail: row.location_detail,
+    photo_path: row.photo_path ?? undefined,
+    contributed_at: row.contributed_at,
+    created_at: row.created_at,
+  }));
 }
 
 export function insertContribution(

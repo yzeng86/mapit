@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useCallback, useMemo } from "react";
+import { useState, useCallback, useDeferredValue, useMemo } from "react";
 import { ResourceFilter } from "@/components/resource-filter";
 import { BuildingList } from "@/components/building-list";
 import { BuildingDetail } from "@/components/building-detail";
@@ -20,10 +20,12 @@ export function CampusExplorer({ contributions }: CampusExplorerProps) {
   const [selectedResources, setSelectedResources] = useState<ResourceType[]>(
     []
   );
+  const [searchQuery, setSearchQuery] = useState("");
   const [selectedBuilding, setSelectedBuilding] = useState<Building | null>(
     null
   );
   const [detailOpen, setDetailOpen] = useState(false);
+  const deferredSearchQuery = useDeferredValue(searchQuery);
 
   const handleToggle = useCallback((resource: ResourceType) => {
     setSelectedResources((prev) =>
@@ -91,13 +93,26 @@ export function CampusExplorer({ contributions }: CampusExplorerProps) {
   );
 
   const filteredBuildings = useMemo(() => {
-    if (selectedResources.length === 0) return enrichedBuildings;
-    return enrichedBuildings.filter((building) =>
-      selectedResources.every((resource) =>
+    const normalizedQuery = deferredSearchQuery.trim().toLowerCase();
+
+    return enrichedBuildings.filter((building) => {
+      const matchesResources = selectedResources.every((resource) =>
         building.resources.includes(resource)
-      )
-    );
-  }, [selectedResources, enrichedBuildings]);
+      );
+      if (!matchesResources) {
+        return false;
+      }
+
+      if (normalizedQuery.length === 0) {
+        return true;
+      }
+
+      return (
+        building.name.toLowerCase().includes(normalizedQuery) ||
+        building.abbreviation.toLowerCase().includes(normalizedQuery)
+      );
+    });
+  }, [selectedResources, deferredSearchQuery, enrichedBuildings]);
 
   return (
     <div className="flex h-screen w-full">
@@ -116,6 +131,8 @@ export function CampusExplorer({ contributions }: CampusExplorerProps) {
         <BuildingList
           buildings={filteredBuildings}
           selectedResources={selectedResources}
+          searchQuery={searchQuery}
+          onSearchChange={setSearchQuery}
           onBuildingClick={handleBuildingClick}
         />
       </main>
