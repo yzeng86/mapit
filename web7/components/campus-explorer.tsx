@@ -59,6 +59,7 @@ export function CampusExplorer({ contributions }: CampusExplorerProps) {
       const contributedDetails: ResourceDetail[] =
         buildingContributions.map((c) => ({
           type: c.resource_type as ResourceType,
+          customLabel: c.custom_resource_name?.trim() || undefined,
           location: c.location_detail,
           notes: `Contributed on ${new Date(c.contributed_at).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" })}`,
           photo: c.photo_path ?? undefined,

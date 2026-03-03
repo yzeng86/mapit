@@ -12,6 +12,14 @@ import {
   Microwave,
   DoorOpen,
   Info,
+  Accessibility,
+  ArrowUpDown,
+  Refrigerator,
+  Armchair,
+  VolumeOff,
+  Utensils,
+  Cookie,
+  GlassWater,
 } from "lucide-react";
 
 const RESOURCE_ICONS: Record<ResourceType, React.ElementType> = {
@@ -19,6 +27,15 @@ const RESOURCE_ICONS: Record<ResourceType, React.ElementType> = {
   "menstrual-product": Droplet,
   microwave: Microwave,
   "accessible-entrance": DoorOpen,
+  ramp: Accessibility,
+  elevator: ArrowUpDown,
+  fridge: Refrigerator,
+  couch: Armchair,
+  "quiet-space": VolumeOff,
+  dining: Utensils,
+  "vending-machine": Cookie,
+  "water-refilling-station": GlassWater,
+  other: Info,
 };
 
 interface BuildingCardProps {

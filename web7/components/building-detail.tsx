@@ -21,6 +21,15 @@ import {
   DoorOpen,
   MapPin,
   Info,
+  Accessibility,
+  ArrowUpDown,
+  Ellipsis,
+  Refrigerator,
+  Armchair,
+  VolumeOff,
+  Utensils,
+  Cookie,
+  GlassWater,
 } from "lucide-react";
 
 
@@ -29,6 +38,15 @@ const RESOURCE_ICONS: Record<ResourceType, React.ElementType> = {
   "menstrual-product": Droplet,
   microwave: Microwave,
   "accessible-entrance": DoorOpen,
+  ramp: Accessibility,
+  elevator: ArrowUpDown,
+  fridge: Refrigerator,
+  couch: Armchair,
+  "quiet-space": VolumeOff,
+  dining: Utensils,
+  "vending-machine": Cookie,
+  "water-refilling-station": GlassWater,
+  other: Ellipsis,
 };
 
 interface BuildingDetailProps {
@@ -109,7 +127,9 @@ export function BuildingDetail({
                             aria-hidden="true"
                           />
                           <span className="text-sm font-semibold text-foreground">
-                            {resource.label}
+                            {detail.type === "other" && detail.customLabel
+                              ? detail.customLabel
+                              : resource.label}
                           </span>
                         </div>
                         <div className="flex items-start gap-1.5 text-sm text-muted-foreground">

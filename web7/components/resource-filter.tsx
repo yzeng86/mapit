@@ -9,7 +9,16 @@ import {
   Droplet,
   Microwave,
   DoorOpen,
+  Accessibility,
+  ArrowUpDown,
+  Ellipsis,
+  Refrigerator,
   Plus,
+  Armchair,
+  VolumeOff,
+  Utensils,
+  Cookie,
+  GlassWater,
 } from "lucide-react";
 
 const RESOURCE_ICONS: Record<ResourceType, React.ElementType> = {
@@ -17,6 +26,15 @@ const RESOURCE_ICONS: Record<ResourceType, React.ElementType> = {
   "menstrual-product": Droplet,
   microwave: Microwave,
   "accessible-entrance": DoorOpen,
+  ramp: Accessibility,
+  elevator: ArrowUpDown,
+  fridge: Refrigerator,
+  couch: Armchair,
+  "quiet-space": VolumeOff,
+  dining: Utensils,
+  "vending-machine": Cookie,
+  "water-refilling-station": GlassWater,
+  other: Ellipsis,
 };
 
 interface ResourceFilterProps {
@@ -82,6 +100,11 @@ export function ResourceFilter({
                     <span className="text-sm font-medium leading-tight truncate">
                       {resource.label}
                     </span>
+                    {resource.id === "other" && (
+                      <span className="text-xs leading-tight text-muted-foreground">
+                        Use Add New Info to describe a custom resource
+                      </span>
+                    )}
                   </div>
                 </label>
               </li>
