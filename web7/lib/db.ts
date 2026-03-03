@@ -1,5 +1,6 @@
 import fs from "fs";
 import path from "path";
+import { DatabaseSync } from "node:sqlite";
 
 export interface ContributionRow {
   id: number;
@@ -13,58 +14,171 @@ export interface ContributionRow {
   created_at: string;
 }
 
-interface DbData {
+interface LegacyDbData {
   nextId: number;
   contributions: ContributionRow[];
 }
 
-const DB_PATH = path.join(process.cwd(), "data", "contributions.json");
+const DATA_DIR = path.join(process.cwd(), "data");
+const SQLITE_PATH = path.join(DATA_DIR, "contributions.db");
+const LEGACY_JSON_PATH = path.join(DATA_DIR, "contributions.json");
 
-function ensureFile() {
-  const dir = path.dirname(DB_PATH);
-  if (!fs.existsSync(dir)) {
-    fs.mkdirSync(dir, { recursive: true });
+let dbInstance: DatabaseSync | null = null;
+
+function ensureDataDir() {
+  if (!fs.existsSync(DATA_DIR)) {
+    fs.mkdirSync(DATA_DIR, { recursive: true });
   }
-  if (!fs.existsSync(DB_PATH)) {
-    fs.writeFileSync(
-      DB_PATH,
-      JSON.stringify({ nextId: 1, contributions: [] }, null, 2),
-      "utf-8"
+}
+
+function getDb() {
+  if (dbInstance) {
+    return dbInstance;
+  }
+
+  ensureDataDir();
+
+  const db = new DatabaseSync(SQLITE_PATH);
+  db.exec(`
+    PRAGMA journal_mode = WAL;
+    CREATE TABLE IF NOT EXISTS contributions (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      building_id TEXT NOT NULL,
+      building_name TEXT NOT NULL,
+      resource_type TEXT NOT NULL,
+      custom_resource_name TEXT,
+      location_detail TEXT NOT NULL,
+      photo_path TEXT,
+      contributed_at TEXT NOT NULL,
+      created_at TEXT NOT NULL
     );
+  `);
+
+  migrateLegacyJson(db);
+  dbInstance = db;
+  return db;
+}
+
+function migrateLegacyJson(db: DatabaseSync) {
+  const countRow = db
+    .prepare("SELECT COUNT(*) AS count FROM contributions")
+    .get() as { count: number };
+
+  if (countRow.count > 0 || !fs.existsSync(LEGACY_JSON_PATH)) {
+    return;
   }
-}
 
-function readDb(): DbData {
-  ensureFile();
-  const raw = fs.readFileSync(DB_PATH, "utf-8");
-  return JSON.parse(raw) as DbData;
-}
+  const raw = fs.readFileSync(LEGACY_JSON_PATH, "utf-8");
+  const legacyData = JSON.parse(raw) as LegacyDbData;
 
-function writeDb(data: DbData) {
-  ensureFile();
-  fs.writeFileSync(DB_PATH, JSON.stringify(data, null, 2), "utf-8");
+  const insert = db.prepare(`
+    INSERT INTO contributions (
+      id,
+      building_id,
+      building_name,
+      resource_type,
+      custom_resource_name,
+      location_detail,
+      photo_path,
+      contributed_at,
+      created_at
+    ) VALUES (
+      ?,
+      ?,
+      ?,
+      ?,
+      ?,
+      ?,
+      ?,
+      ?,
+      ?
+    )
+  `);
+
+  db.exec("BEGIN");
+  try {
+    for (const row of legacyData.contributions) {
+      insert.run(
+        row.id,
+        row.building_id,
+        row.building_name,
+        row.resource_type,
+        row.custom_resource_name ?? null,
+        row.location_detail,
+        row.photo_path ?? null,
+        row.contributed_at,
+        row.created_at
+      );
+    }
+    db.exec("COMMIT");
+  } catch (error) {
+    db.exec("ROLLBACK");
+    throw error;
+  }
 }
 
 export function getAllContributions(): ContributionRow[] {
-  const data = readDb();
-  return data.contributions.sort(
-    (a, b) =>
-      new Date(b.contributed_at).getTime() -
-      new Date(a.contributed_at).getTime()
-  );
+  const db = getDb();
+  return db
+    .prepare(`
+      SELECT
+        id,
+        building_id,
+        building_name,
+        resource_type,
+        custom_resource_name,
+        location_detail,
+        photo_path,
+        contributed_at,
+        created_at
+      FROM contributions
+      ORDER BY datetime(contributed_at) DESC, id DESC
+    `)
+    .all() as unknown as ContributionRow[];
 }
 
 export function insertContribution(
   row: Omit<ContributionRow, "id" | "created_at">
 ): ContributionRow {
-  const data = readDb();
-  const newRow: ContributionRow = {
+  const db = getDb();
+  const createdAt = new Date().toISOString();
+
+  const result = db
+    .prepare(`
+      INSERT INTO contributions (
+        building_id,
+        building_name,
+        resource_type,
+        custom_resource_name,
+        location_detail,
+        photo_path,
+        contributed_at,
+        created_at
+      ) VALUES (
+        ?,
+        ?,
+        ?,
+        ?,
+        ?,
+        ?,
+        ?,
+        ?
+      )
+    `)
+    .run(
+      row.building_id,
+      row.building_name,
+      row.resource_type,
+      row.custom_resource_name ?? null,
+      row.location_detail,
+      row.photo_path ?? null,
+      row.contributed_at,
+      createdAt
+    );
+
+  return {
     ...row,
-    id: data.nextId,
-    created_at: new Date().toISOString(),
+    id: Number(result.lastInsertRowid),
+    created_at: createdAt,
   };
-  data.contributions.push(newRow);
-  data.nextId += 1;
-  writeDb(data);
-  return newRow;
 }
