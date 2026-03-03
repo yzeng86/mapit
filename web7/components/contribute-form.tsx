@@ -1,28 +1,36 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { useRouter } from "next/navigation";
 import { submitContribution } from "@/app/actions";
 import { BUILDINGS, RESOURCES } from "@/lib/campus-data";
 import { Button } from "@/components/ui/button";
+import {
+  Command,
+  CommandEmpty,
+  CommandInput,
+  CommandItem,
+  CommandList,
+} from "@/components/ui/command";
 import { Label } from "@/components/ui/label";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Textarea } from "@/components/ui/textarea";
 import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
-import { ArrowLeft, CheckCircle2, ImagePlus, X } from "lucide-react";
+  ArrowLeft,
+  Check,
+  CheckCircle2,
+  ChevronsUpDown,
+  ImagePlus,
+  X,
+} from "lucide-react";
 import Link from "next/link";
 
 
 export function ContributeForm() {
-  const router = useRouter();
   const [isPending, startTransition] = useTransition();
   const [selectedBuildingId, setSelectedBuildingId] = useState("");
+  const [buildingOpen, setBuildingOpen] = useState(false);
   const [selectedResource, setSelectedResource] = useState("");
+  const [resourceOpen, setResourceOpen] = useState(false);
   const [customResourceName, setCustomResourceName] = useState("");
   const [locationDetail, setLocationDetail] = useState("");
   const [photoFile, setPhotoFile] = useState<File | null>(null);
@@ -34,6 +42,9 @@ export function ContributeForm() {
   } | null>(null);
 
   const selectedBuilding = BUILDINGS.find((b) => b.id === selectedBuildingId);
+  const selectedResourceOption = RESOURCES.find(
+    (resource) => resource.id === selectedResource
+  );
   const today = new Date().toLocaleDateString("en-US", {
     year: "numeric",
     month: "long",
@@ -120,7 +131,9 @@ export function ContributeForm() {
       setIsUploading(false);
       if (res.success) {
         setSelectedBuildingId("");
+        setBuildingOpen(false);
         setSelectedResource("");
+        setResourceOpen(false);
         setCustomResourceName("");
         setLocationDetail("");
         removePhoto();
@@ -183,21 +196,72 @@ export function ContributeForm() {
             <Label htmlFor="building" className="text-sm font-semibold">
               Building Name
             </Label>
-            <Select
-              value={selectedBuildingId}
-              onValueChange={setSelectedBuildingId}
-            >
-              <SelectTrigger id="building" className="w-full">
-                <SelectValue placeholder="Select a building..." />
-              </SelectTrigger>
-              <SelectContent>
-                {BUILDINGS.map((building) => (
-                  <SelectItem key={building.id} value={building.id}>
-                    {building.name} ({building.abbreviation})
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
+            <Popover open={buildingOpen} onOpenChange={setBuildingOpen}>
+              <PopoverTrigger asChild>
+                <Button
+                  id="building"
+                  variant="outline"
+                  role="combobox"
+                  aria-expanded={buildingOpen}
+                  className="w-full justify-between font-normal"
+                >
+                  {selectedBuilding
+                    ? `${selectedBuilding.name} (${selectedBuilding.abbreviation})`
+                    : "Select a building..."}
+                  <ChevronsUpDown
+                    className="ml-2 size-4 shrink-0 opacity-50"
+                    aria-hidden="true"
+                  />
+                </Button>
+              </PopoverTrigger>
+              <PopoverContent className="w-[var(--radix-popover-trigger-width)] p-0" align="start">
+                <Command
+                  filter={(value, search, keywords) => {
+                    const normalizedSearch = search.trim().toLowerCase();
+                    if (normalizedSearch.length === 0) {
+                      return 1;
+                    }
+
+                    const matchesValue = value
+                      .toLowerCase()
+                      .startsWith(normalizedSearch);
+                    const matchesKeyword = (keywords ?? []).some((keyword) =>
+                      keyword.toLowerCase().startsWith(normalizedSearch)
+                    );
+
+                    return matchesValue || matchesKeyword ? 1 : 0;
+                  }}
+                >
+                  <CommandInput placeholder="Type to find a building..." />
+                  <CommandList>
+                    <CommandEmpty>No buildings match that search.</CommandEmpty>
+                    {BUILDINGS.map((building) => (
+                      <CommandItem
+                        key={building.id}
+                        value={building.name}
+                        keywords={[building.abbreviation]}
+                        onSelect={() => {
+                          setSelectedBuildingId(building.id);
+                          setBuildingOpen(false);
+                        }}
+                      >
+                        <Check
+                          className={`size-4 ${
+                            selectedBuildingId === building.id
+                              ? "opacity-100"
+                              : "opacity-0"
+                          }`}
+                          aria-hidden="true"
+                        />
+                        <span>
+                          {building.name} ({building.abbreviation})
+                        </span>
+                      </CommandItem>
+                    ))}
+                  </CommandList>
+                </Command>
+              </PopoverContent>
+            </Popover>
           </div>
 
           {/* Resource type */}
@@ -205,26 +269,69 @@ export function ContributeForm() {
             <Label htmlFor="resource-type" className="text-sm font-semibold">
               Resource Type
             </Label>
-            <Select
-              value={selectedResource}
-              onValueChange={(value) => {
-                setSelectedResource(value);
-                if (value !== "other") {
-                  setCustomResourceName("");
-                }
-              }}
-            >
-              <SelectTrigger id="resource-type" className="w-full">
-                <SelectValue placeholder="Select a resource type..." />
-              </SelectTrigger>
-              <SelectContent>
-                {RESOURCES.map((resource) => (
-                  <SelectItem key={resource.id} value={resource.id}>
-                    {resource.label}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
+            <Popover open={resourceOpen} onOpenChange={setResourceOpen}>
+              <PopoverTrigger asChild>
+                <Button
+                  id="resource-type"
+                  variant="outline"
+                  role="combobox"
+                  aria-expanded={resourceOpen}
+                  className="w-full justify-between font-normal"
+                >
+                  {selectedResourceOption
+                    ? selectedResourceOption.label
+                    : "Select a resource type..."}
+                  <ChevronsUpDown
+                    className="ml-2 size-4 shrink-0 opacity-50"
+                    aria-hidden="true"
+                  />
+                </Button>
+              </PopoverTrigger>
+              <PopoverContent className="w-[var(--radix-popover-trigger-width)] p-0" align="start">
+                <Command
+                  filter={(value, search) => {
+                    const normalizedSearch = search.trim().toLowerCase();
+                    if (normalizedSearch.length === 0) {
+                      return 1;
+                    }
+
+                    return value.toLowerCase().startsWith(normalizedSearch)
+                      ? 1
+                      : 0;
+                  }}
+                >
+                  <CommandInput placeholder="Type to find a resource..." />
+                  <CommandList>
+                    <CommandEmpty>
+                      No resource types match that search.
+                    </CommandEmpty>
+                    {RESOURCES.map((resource) => (
+                      <CommandItem
+                        key={resource.id}
+                        value={resource.label}
+                        onSelect={() => {
+                          setSelectedResource(resource.id);
+                          if (resource.id !== "other") {
+                            setCustomResourceName("");
+                          }
+                          setResourceOpen(false);
+                        }}
+                      >
+                        <Check
+                          className={`size-4 ${
+                            selectedResource === resource.id
+                              ? "opacity-100"
+                              : "opacity-0"
+                          }`}
+                          aria-hidden="true"
+                        />
+                        <span>{resource.label}</span>
+                      </CommandItem>
+                    ))}
+                  </CommandList>
+                </Command>
+              </PopoverContent>
+            </Popover>
             {selectedResource === "other" && (
               <div className="mt-2">
                 <Label

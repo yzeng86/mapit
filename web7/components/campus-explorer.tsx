@@ -108,8 +108,8 @@ export function CampusExplorer({ contributions }: CampusExplorerProps) {
       }
 
       return (
-        building.name.toLowerCase().includes(normalizedQuery) ||
-        building.abbreviation.toLowerCase().includes(normalizedQuery)
+        building.name.toLowerCase().startsWith(normalizedQuery) ||
+        building.abbreviation.toLowerCase().startsWith(normalizedQuery)
       );
     });
   }, [selectedResources, deferredSearchQuery, enrichedBuildings]);
