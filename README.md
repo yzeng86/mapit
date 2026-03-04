@@ -2,12 +2,17 @@
 
 ## Getting started/ Test and Deploy
 
+Make sure you have better-sqlite3 installed:
+```
+cd web7
+npm install better-sqlite3
+```
+
 Run locally:
 ```
 cd web7
 npm install
-npm run build
-npm start
+npm run dev
 ```
 
 # Abstract
