@@ -16,54 +16,52 @@ npm run dev
 ```
 
 # Abstract
-Describe the general need (including who the user is, what activity they are doing, what environment they are in, what their goal/need is):
+## Describe the general need (including who the user is, what activity they are doing, what environment they are in, what their goal/need is):
 - There are many mobile apps providing accessibility resources for people with disabilities. One such type of app is access map. Some of them have demonstrated some success in helping people using wheelchairs navigate through the city. For instance, Sociability and accessibility features in Google Maps provide photos of places and access resource locations on the map. However, there are still some challenges remaining. One of the challenges is the information about access resources on those apps. Some information is outdated and wrong. Furthermore, users who contribute to an app (either with accessibility resources to be added to a location, or for larger-scale app design changes) are not always met with a timely response.
 - The users we are aiming for are the disabled community who attend or visit UW who are looking for accessibility information of the space that they are visiting (whenever they use mapping resources in their everyday lives). The goal is that users are able to see if these places are accessible for them to navigate around before they have to physically go to the location.
 
-What First Person Account are you drawing from?
+## What First Person Account are you drawing from?
 - Our first person account (described in more depth below) focuses on how Google Maps falls short in providing up-to-date, accurate accessibility information. As such, we want our project to prioritize up-to-date accessibility information. We’ll accomplish this goal by crowdsourcing data with instant propagation of changes (ignore parallel issues for now), adding timestamps to accessibility information and displaying warnings when something hasn’t been updated recently.
+- [Link to First Person Account](https://www.tiktok.com/@msfridayology/video/7240634380065017089?lang=en&q=%23map%20%23accessibility&t=1771358539076)
 
-First Person Account: https://www.tiktok.com/@msfridayology/video/7240634380065017089?lang=en&q=%23map%20%23accessibility&t=1771358539076 
-
-What are you proposing to do
+## What are you proposing to do
 - We propose an access map system by taking a crowdsourcing approach and featuring immediate feedback. Specifically, the map we are creating allows any users (hopefully well-intentioned ones) to input the access resources they found on UW campus and mark it on the map. To ensure the correctness of the data and prevent outdated information, there will be time constraints putting on resources each individual user upload. When going over the time constraint, the access resources will be given warnings and other users have permissions to update with the latest information. 
 
 
 # Project Details
 
 ## Motivation
-Building a system to find accessibilility resources on campus
+- Building a system to find accessibilility resources on campus
 
 
 ## Disability Model Analysis
 
-Disability Justice Principle 1
+### Disability Justice Principle 1
 
-Please state and define your first DJ Principle:
+#### Please state and define your first DJ Principle:
 - Leadership of those most impacted means that disabled people are involved in (and leaders in) the systems that will and do affect them. In the context of designing systems, it means that disabled people are involved in every step of the process: ideation, design, implementation, testing, and iteration.
 
 
-Reflect on how your technology relates to this principle:
+#### Reflect on how your technology relates to this principle:
 - Our accessibility map relates to leadership of the most impacted because in building a project for this class, we must consider our positionality with respect to the end users of our project. We are designing a system that is meant for use by disabled people with many disabilities that we don't have (such as wheelchair accessible resources, etc.). In this way, it's important that we recognize as a group our shortcomings in meeting this principle. We don't have as much leadership of the most impacted in the ideation, design, implementation, testing, and iteration of this map as would be ideal.
 - On the other hand, there are some ways that our project positively meets this principle. Our map is designed for crowd sourcing data. Instead of being a map with predefined accessibility data, our project is to build a system where others can input data. Hopefully, this will mean that disabled users or people who personally want some feature that has helped them to be available on the map will be the main contributors to the map's data. This is, indeed, an instance of leadership of the most impacted.
 - However, it's also important to note that with crowdsourced data, it puts the onus of building onto those most impacted. For example, a disabled user who inputs an accessibility resource they wish had been on the map has to have gone through the experience of not having this map to help them in order to put their data on the map. This should also be acknowledged in this project, and in an ideal world, there would be some compensation for this time and energy (but we don't have the resources for this in our class).
 
-Disability Justice Principle 2
+### Disability Justice Principle 2
 
-Please state and define your second DJ Principle:
+#### Please state and define your second DJ Principle:
 - Interdependence means that as we work towards collective liberation, we depend on each other to meet our needs instead of governments (who have historically failed at meeting the needs of disabled people). In the context of designing systems, this means designing systems that help community-based need-meeting and don't overly rely on governmental systems. (Curious to hear more about this one though, because a lot of systems can grow to impact and benefit more people with more funding, and funding can come from the government...)
 
-Reflect on how your technology relates to this principle:
+#### Reflect on how your technology relates to this principle:
 - Our accessibility map relates to interdependence because it is a system for sharing crowd-sourced data. This clearly supports interdependence because it is a system that allows disabled people to support others with a similar need by sharing their experience and what they've found around campus in terms of accessibility resources. However, as mentioned above, this does require disabled people (or map users in general) to take on the onus of finding accessibility resources and taking the time to enter the data into the map (and the data-enterer will not have had the map when they needed to find the resource).
 - However, our project also has some tension with the principle of interdependence because it is being produced from a class at a public university and it is a map of a public university. This inherently involves the state and the government, which is frowned upon in this DJ principle.
 
 
-Provide further reflection that addresses the following questions:
-- Is the technology ableist? Explain why it is or is not.
-- Is the technology informed by disabled perspectives? Explain the relationship to disabled perspectives.
-- Does the technology oversimplify disability/identity? Explain how it does or does not.
+### Provide further reflection that addresses the following questions:
+1. Is the technology ableist? Explain why it is or is not.
+2. Is the technology informed by disabled perspectives? Explain the relationship to disabled perspectives.
+3. Does the technology oversimplify disability/identity? Explain how it does or does not.
 
-Our response:
 - We would like to think that our map is trying to fight ableism in mapping by being more inclusive of types of accessibility resources, honest time-marked data, and centering user-based data collection. However our technology may still be ableist in the spots where we prioritize some accessibility resources over others (how easy they are to access or categorization on the legend) or in how accessible our website is to use as a navigator and/or data inputter.
 - Our map is not informed by as many disabled perspectives as we'd wish in terms of the project's design and implementation. However, our focus on user-inputted data is aimed at centering disabled perspectives in the data displayed on the map.
 - Our project likely oversimplifies identity or disability in that our user interface may not be accessible to all users (due to time limitations as well as our own lack of knowledge of ways that might be more accessible). Further, the legend of the map will have categories of accessibility resources that can be checked or unchecked, and these categories certainly will not encompass every person's needs equally.
@@ -72,24 +70,22 @@ Our response:
 ## Background Research
 
 ### Seattle Accessible Route Planner
-What research paper, newspaper article blog post, website, or app relevant to your goal did you review?
-https://www.arcgis.com/apps/webappviewer/index.html?id=86cb6824307c4d63b8e180ebcff58ce2 
+#### What research paper, newspaper article blog post, website, or app relevant to your goal did you review?
+- [Link to Seattle Accessible Route Planner](https://www.arcgis.com/apps/webappviewer/index.html?id=86cb6824307c4d63b8e180ebcff58ce2)
 
-Seattle Accessible Route Planner is a website that provides a map of Seattle through the lens of accessibility. It overlaps information about accessibility such as accessible pedestrian signals, curb ramp conditions, ADA parking, elevators, sidewalk conditions, public transportations stops, street slopes, etc. onto a map of the city. This information is intended to help users navigate the city in a more informed fashion. The website says that the data displayed is “the most current data”, but doesn’t specify what this means. 
-This website is relevant to our project idea because it is the same general idea of an accessibility map. However, it is different in a few key ways. In particular, this app doesn’t provide all of the same accessibility resources that we would provide in our tool; it excludes things that we plan to include like public restrooms, benches, accessible entrances and menstrual products, and it includes some things like street slope data that we didn’t think of. Further, the website doesn’t include timestamps on when data was last updated, and focuses on all of Seattle (but actually doesn’t have the UW campus well-mapped) whereas we will focus mainly on UW. 
-By trying out this website, I learned that having a good legend for our map is a consideration in building it because a map is most useful when it is more readable. Finally, I learned that we could also consider including a rating of accessibility features in our project rather than a binary presence or absence of a resource. 
+- Seattle Accessible Route Planner is a website that provides a map of Seattle through the lens of accessibility. It overlaps information about accessibility such as accessible pedestrian signals, curb ramp conditions, ADA parking, elevators, sidewalk conditions, public transportations stops, street slopes, etc. onto a map of the city. This information is intended to help users navigate the city in a more informed fashion. The website says that the data displayed is “the most current data”, but doesn’t specify what this means. 
+- This website is relevant to our project idea because it is the same general idea of an accessibility map. However, it is different in a few key ways. In particular, this app doesn’t provide all of the same accessibility resources that we would provide in our tool; it excludes things that we plan to include like public restrooms, benches, accessible entrances and menstrual products, and it includes some things like street slope data that we didn’t think of. Further, the website doesn’t include timestamps on when data was last updated, and focuses on all of Seattle (but actually doesn’t have the UW campus well-mapped) whereas we will focus mainly on UW. 
+- By trying out this website, I learned that having a good legend for our map is a consideration in building it because a map is most useful when it is more readable. Finally, I learned that we could also consider including a rating of accessibility features in our project rather than a binary presence or absence of a resource. 
 
 
 ### Sociability (Claudia's Review)
-The app that I chose to review is an app called ‘Sociability’. Essentially, Sociability is a navigation app that is focused on helping disabled people find accessible cafes, restaurants and social spaces. They observe things like entrances, seatings, lighting and even noise. How the app works is a group of people would gather for a mapping day, where they go around and take pictures of spaces, and then log in onto the location on the map. The app is relevant to our project idea because the goal of our app is also to crowdsource users to input any accessibility information on the spaces that they visit. However, their app is based in the UK and so most of their data collection is being done in the UK. When trying the app, Seattle does have a few locations on the map when you first look. But when actually clicking on the location, there isn't actually any information on accessibility on the space. What should show up as pictures of the place, are actually empty with the writing “Want to know about this venue’s accessibility?”. So by trying this app firsthand, I see that this app isn’t really global yet, and is only accessible to users in the UK. I think that if this app were to be more popular worldwide, it would actually be a great app to increase accessibility for people who a
+- The app that I chose to review is an app called ‘Sociability’. Essentially, Sociability is a navigation app that is focused on helping disabled people find accessible cafes, restaurants and social spaces. They observe things like entrances, seatings, lighting and even noise. How the app works is a group of people would gather for a mapping day, where they go around and take pictures of spaces, and then log in onto the location on the map. The app is relevant to our project idea because the goal of our app is also to crowdsource users to input any accessibility information on the spaces that they visit. However, their app is based in the UK and so most of their data collection is being done in the UK. When trying the app, Seattle does have a few locations on the map when you first look. But when actually clicking on the location, there isn't actually any information on accessibility on the space. What should show up as pictures of the place, are actually empty with the writing “Want to know about this venue’s accessibility?”. So by trying this app firsthand, I see that this app isn’t really global yet, and is only accessible to users in the UK. I think that if this app were to be more popular worldwide, it would actually be a great app to increase accessibility for people who a
 
 ### Sociability (Yi's Review)
-This is a blog about the sociability app review, an accessibility app that helps disabled people find accessible cafés, bars, restaurants and social spaces. Sociability assesses different locations in various aspects including entrances & exits, toilet facilities...etc.  The author reviewed some pros and cons for sociability. Some pros include that this app has attractive and easy-to-use UI, with QR code integration and integrated map can give you an idea of places that you hadn’t considered. The cons are the map is glitchy and it requires consistent internet access. 
-
-This is relevant for our project idea, in terms of giving us more insights about what the existing applications are out there and what some potential flaws are regarding accessibility, so that we can get a better understanding of what needs to be addressed.  
-
-What I learned about this app is that it is UK-based, meaning that there are way less information to utilize outside UK.  Venues on Sociability has pictures of entrances from different angle, as well as toilets and indoors. Another I noticed is that there is a last updated time for each venue to contribute users' judgements about this information. Finally, I noticed that there is no way for users to provide feedback to specific venues about their access resources. 
+- This is a blog about the sociability app review, an accessibility app that helps disabled people find accessible cafés, bars, restaurants and social spaces. Sociability assesses different locations in various aspects including entrances & exits, toilet facilities...etc.  The author reviewed some pros and cons for sociability. Some pros include that this app has attractive and easy-to-use UI, with QR code integration and integrated map can give you an idea of places that you hadn’t considered. The cons are the map is glitchy and it requires consistent internet access. 
+- This is relevant for our project idea, in terms of giving us more insights about what the existing applications are out there and what some potential flaws are regarding accessibility, so that we can get a better understanding of what needs to be addressed.  
+- What I learned about this app is that it is UK-based, meaning that there are way less information to utilize outside UK. Venues on Sociability has pictures of entrances from different angle, as well as toilets and indoors. Another I noticed is that there is a last updated time for each venue to contribute users' judgements about this information. Finally, I noticed that there is no way for users to provide feedback to specific venues about their access resources. 
 
 
 ## Storyboard and Timeline (linked in doc below)
-https://docs.google.com/document/d/1syC3va8nxZkmqfQjSYk9BAFi7Whnaho6xIWYTlRsBbA/edit?tab=t.0#heading=h.3hmdy4bshg4j 
+- [Link to Google Docs of our storyboard and timeline](https://docs.google.com/document/d/1syC3va8nxZkmqfQjSYk9BAFi7Whnaho6xIWYTlRsBbA/edit?tab=t.0#heading=h.3hmdy4bshg4j)
