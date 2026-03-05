@@ -22,7 +22,7 @@ npm run dev
 
 ## What First Person Account are you drawing from?
 - Our first person account (described in more depth below) focuses on how Google Maps falls short in providing up-to-date, accurate accessibility information. As such, we want our project to prioritize up-to-date accessibility information. We’ll accomplish this goal by crowdsourcing data with instant propagation of changes (ignore parallel issues for now), adding timestamps to accessibility information and displaying warnings when something hasn’t been updated recently.
-- [Link to First Person Account](https://www.tiktok.com/@msfridayology/video/7240634380065017089?lang=en&q=%23map%20%23accessibility&t=1771358539076)
+- [Link to First Person Account by TikToker msfridayology](https://www.tiktok.com/@msfridayology/video/7240634380065017089?lang=en&q=%23map%20%23accessibility&t=1771358539076)
 
 ## What are you proposing to do
 - We propose an access map system by taking a crowdsourcing approach and featuring immediate feedback. Specifically, the map we are creating allows any users (hopefully well-intentioned ones) to input the access resources they found on UW campus and mark it on the map. To ensure the correctness of the data and prevent outdated information, there will be time constraints putting on resources each individual user upload. When going over the time constraint, the access resources will be given warnings and other users have permissions to update with the latest information. 
