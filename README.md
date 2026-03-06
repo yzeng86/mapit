@@ -4,13 +4,11 @@
 
 Make sure you have better-sqlite3 installed:
 ```
-cd web7
 npm install better-sqlite3
 ```
 
 Make sure you have pnpm installed with correct permissions:
 ```
-cd web7
 sudo npm install -g pnpm
 rm -rf node_modules
 rm -rf .next
