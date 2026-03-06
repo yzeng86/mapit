@@ -35,18 +35,29 @@ export function CampusExplorer({ contributions }: CampusExplorerProps) {
     );
   }, []);
 
-  // Merge contributions from the database into the static building list
+  // Merge contributions from Google Sheets into the static building list
   const enrichedBuildings = useMemo(() => {
-    const contributionsByBuilding = new Map<string, Contribution[]>();
+    const contributionsByBuildingId = new Map<string, Contribution[]>();
+    const contributionsByBuildingName = new Map<string, Contribution[]>();
+
+    const normalizeName = (value: string) => value.trim().toLowerCase();
+
     for (const c of contributions) {
-      const existing = contributionsByBuilding.get(c.building_id) ?? [];
-      existing.push(c);
-      contributionsByBuilding.set(c.building_id, existing);
+      const byId = contributionsByBuildingId.get(c.building_id) ?? [];
+      byId.push(c);
+      contributionsByBuildingId.set(c.building_id, byId);
+
+      const nameKey = normalizeName(c.building_name);
+      const byName = contributionsByBuildingName.get(nameKey) ?? [];
+      byName.push(c);
+      contributionsByBuildingName.set(nameKey, byName);
     }
 
     return BUILDINGS.map((building) => {
-      const buildingContributions =
-        contributionsByBuilding.get(building.id) ?? [];
+      const byId = contributionsByBuildingId.get(building.id) ?? [];
+      const byName =
+        contributionsByBuildingName.get(normalizeName(building.name)) ?? [];
+      const buildingContributions = byId.length > 0 ? byId : byName;
       if (buildingContributions.length === 0) return building;
 
       const contributedResources = [
@@ -96,9 +107,11 @@ export function CampusExplorer({ contributions }: CampusExplorerProps) {
     const normalizedQuery = deferredSearchQuery.trim().toLowerCase();
 
     return enrichedBuildings.filter((building) => {
-      const matchesResources = selectedResources.every((resource) =>
-        building.resources.includes(resource)
-      );
+      const matchesResources =
+        selectedResources.length === 0 ||
+        selectedResources.some((resource) =>
+          building.resources.includes(resource)
+        );
       if (!matchesResources) {
         return false;
       }

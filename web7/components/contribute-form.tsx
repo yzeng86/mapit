@@ -3,6 +3,7 @@
 import { useState, useTransition } from "react";
 import { submitContribution } from "@/app/actions";
 import { BUILDINGS, RESOURCES } from "@/lib/campus-data";
+import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import {
   Command,
@@ -26,6 +27,7 @@ import Link from "next/link";
 
 
 export function ContributeForm() {
+  const router = useRouter();
   const [isPending, startTransition] = useTransition();
   const [selectedBuildingId, setSelectedBuildingId] = useState("");
   const [buildingOpen, setBuildingOpen] = useState(false);
@@ -130,13 +132,7 @@ export function ContributeForm() {
       setResult(res);
       setIsUploading(false);
       if (res.success) {
-        setSelectedBuildingId("");
-        setBuildingOpen(false);
-        setSelectedResource("");
-        setResourceOpen(false);
-        setCustomResourceName("");
-        setLocationDetail("");
-        removePhoto();
+        router.push("/");
       }
     });
   }
