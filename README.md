@@ -22,6 +22,9 @@ Run locally:
 pnpm dev
 ```
 
+## Other development notes
+- This website relies on a public Google Sheets as a makeshift database. It's hosted on Ceci's spam Google Drive account (ravioliyumyum@gmail.com), and has a corresponding sheetdb.io account linked to this Google account to setup the API connection
+
 # Abstract
 ## Describe the general need (including who the user is, what activity they are doing, what environment they are in, what their goal/need is):
 - There are many mobile apps providing accessibility resources for people with disabilities. One such type of app is access map. Some of them have demonstrated some success in helping people using wheelchairs navigate through the city. For instance, Sociability and accessibility features in Google Maps provide photos of places and access resource locations on the map. However, there are still some challenges remaining. One of the challenges is the information about access resources on those apps. Some information is outdated and wrong. Furthermore, users who contribute to an app (either with accessibility resources to be added to a location, or for larger-scale app design changes) are not always met with a timely response.
