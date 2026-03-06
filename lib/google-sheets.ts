@@ -23,14 +23,9 @@ interface GoogleVizResponse {
 const READ_ENDPOINT_ENV = "GOOGLE_SHEETS_ENDPOINT";
 const WRITE_ENDPOINT_ENV = "GOOGLE_SHEETS_WRITE_ENDPOINT";
 const POST_FORMAT_ENV = "GOOGLE_SHEETS_POST_FORMAT";
-
-function getRequiredEnv(name: string): string {
-  const value = process.env[name]?.trim();
-  if (!value) {
-    throw new Error(`Missing required environment variable: ${name}`);
-  }
-  return value;
-}
+const DEFAULT_PUBLIC_READ_ENDPOINT =
+  "https://docs.google.com/spreadsheets/d/19bklHx0CWJHF12Z2lNgJXubdWEGHekMxXDitawMe-80/gviz/tq?tqx=out:json";
+const DEFAULT_PUBLIC_WRITE_ENDPOINT = "https://sheetdb.io/api/v1/qgi70vesdmvzc";
 
 function normalizeKey(value: string): string {
   return value.trim().toLowerCase().replace(/\s+/g, "_");
@@ -201,7 +196,7 @@ function todayIsoDate(): string {
 
 export async function fetchResources(): Promise<ResourceRecord[]> {
   try {
-    const endpoint = getRequiredEnv(READ_ENDPOINT_ENV);
+    const endpoint = process.env[READ_ENDPOINT_ENV]?.trim() || DEFAULT_PUBLIC_READ_ENDPOINT;
     const normalizedRows = await decodeRowsFromEndpoint(endpoint);
     return normalizedRows
       .map(toResourceRecord)
@@ -231,7 +226,10 @@ export async function addResource(resource: NewResourceInput): Promise<ResourceR
     data_date: dataDate,
   };
 
-  const writeEndpoint = process.env[WRITE_ENDPOINT_ENV]?.trim() || getRequiredEnv(READ_ENDPOINT_ENV);
+  const writeEndpoint =
+    process.env[WRITE_ENDPOINT_ENV]?.trim() ||
+    process.env[READ_ENDPOINT_ENV]?.trim() ||
+    DEFAULT_PUBLIC_WRITE_ENDPOINT;
   const postFormat = (process.env[POST_FORMAT_ENV] || "sheetdb").trim().toLowerCase();
   const payload =
     postFormat === "raw"

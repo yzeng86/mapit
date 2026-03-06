@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useCallback, useDeferredValue, useMemo } from "react";
+import { useState, useCallback, useDeferredValue, useMemo, useEffect } from "react";
 import { ResourceFilter } from "@/components/resource-filter";
 import { BuildingList } from "@/components/building-list";
 import { BuildingDetail } from "@/components/building-detail";
@@ -10,13 +10,11 @@ import {
   type ResourceType,
   type ResourceDetail,
 } from "@/lib/campus-data";
-import type { Contribution } from "@/app/actions";
+import type { Contribution } from "@/lib/contributions";
+import { fetchPublicContributions } from "@/lib/public-contributions";
 
-interface CampusExplorerProps {
-  contributions: Contribution[];
-}
-
-export function CampusExplorer({ contributions }: CampusExplorerProps) {
+export function CampusExplorer() {
+  const [contributions, setContributions] = useState<Contribution[]>([]);
   const [selectedResources, setSelectedResources] = useState<ResourceType[]>(
     []
   );
@@ -26,6 +24,23 @@ export function CampusExplorer({ contributions }: CampusExplorerProps) {
   );
   const [detailOpen, setDetailOpen] = useState(false);
   const deferredSearchQuery = useDeferredValue(searchQuery);
+
+  useEffect(() => {
+    let isMounted = true;
+    fetchPublicContributions()
+      .then((rows) => {
+        if (isMounted) {
+          setContributions(rows);
+        }
+      })
+      .catch((error) => {
+        console.error("[v0] Failed to read public Google Sheets data:", error);
+      });
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
 
   const handleToggle = useCallback((resource: ResourceType) => {
     setSelectedResources((prev) =>

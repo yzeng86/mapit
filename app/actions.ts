@@ -1,20 +1,7 @@
 "use server";
 
-import { addResource, fetchResources } from "@/lib/google-sheets";
-import { BUILDINGS } from "@/lib/campus-data";
+import { addResource } from "@/lib/google-sheets";
 import { revalidatePath } from "next/cache";
-
-export interface Contribution {
-  id: number;
-  building_id: string;
-  building_name: string;
-  resource_type: string;
-  custom_resource_name?: string;
-  location_detail: string;
-  photo_path?: string;
-  contributed_at: string;
-  created_at: string;
-}
 
 const VALID_TYPES = [
   "gender-neutral-bathroom",
@@ -26,10 +13,6 @@ const VALID_TYPES = [
   "fridge",
   "other",
 ] as const;
-
-const BUILDING_ID_BY_NAME = new Map(
-  BUILDINGS.map((building) => [building.name.trim().toLowerCase(), building.id])
-);
 
 export async function submitContribution(formData: FormData) {
   const buildingName = formData.get("building_name") as string;
@@ -68,46 +51,4 @@ export async function submitContribution(formData: FormData) {
 
   revalidatePath("/");
   return { success: true };
-}
-
-export async function getContributions(): Promise<Contribution[]> {
-  try {
-    const resources = await fetchResources();
-
-    const contributions = resources.map((resource, index) => {
-      const resourceTypeRaw = resource.resource_type.trim();
-      let normalizedType = resourceTypeRaw;
-      let customResourceName: string | undefined;
-
-      if (resourceTypeRaw.toLowerCase().startsWith("other:")) {
-        normalizedType = "other";
-        customResourceName = resourceTypeRaw.slice("other:".length).trim() || undefined;
-      }
-
-      const buildingNameKey = resource.building_name.trim().toLowerCase();
-      const buildingId =
-        BUILDING_ID_BY_NAME.get(buildingNameKey) ??
-        buildingNameKey.replace(/[^a-z0-9]+/g, "-");
-      const contributedAt = resource.data_date.trim();
-
-      return {
-        id: index + 1,
-        building_id: buildingId,
-        building_name: resource.building_name.trim(),
-        resource_type: normalizedType,
-        custom_resource_name: customResourceName,
-        location_detail: resource.detailed_location.trim(),
-        photo_path: resource.photo_url?.trim() || undefined,
-        contributed_at: contributedAt,
-        created_at: contributedAt,
-      };
-    });
-
-    return contributions.sort((a, b) =>
-      b.contributed_at.localeCompare(a.contributed_at)
-    );
-  } catch (err) {
-    console.error("[v0] Failed to read contributions from Google Sheets:", err);
-    return [];
-  }
 }
