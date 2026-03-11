@@ -92,10 +92,62 @@ pnpm dev
 - The app that I chose to review is an app called ‘Sociability’. Essentially, Sociability is a navigation app that is focused on helping disabled people find accessible cafes, restaurants and social spaces. They observe things like entrances, seatings, lighting and even noise. How the app works is a group of people would gather for a mapping day, where they go around and take pictures of spaces, and then log in onto the location on the map. The app is relevant to our project idea because the goal of our app is also to crowdsource users to input any accessibility information on the spaces that they visit. However, their app is based in the UK and so most of their data collection is being done in the UK. When trying the app, Seattle does have a few locations on the map when you first look. But when actually clicking on the location, there isn't actually any information on accessibility on the space. What should show up as pictures of the place, are actually empty with the writing “Want to know about this venue’s accessibility?”. So by trying this app firsthand, I see that this app isn’t really global yet, and is only accessible to users in the UK. I think that if this app were to be more popular worldwide, it would actually be a great app to increase accessibility for people who are disabled.
 
 ### Sociability (Yi's Review)
-- This is a blog about the sociability app review, an accessibility app that helps disabled people find accessible cafés, bars, restaurants and social spaces. Sociability assesses different locations in various aspects including entrances & exits, toilet facilities...etc.  The author reviewed some pros and cons for sociability. Some pros include that this app has attractive and easy-to-use UI, with QR code integration and integrated map can give you an idea of places that you hadn’t considered. The cons are the map is glitchy and it requires consistent internet access. 
-- This is relevant for our project idea, in terms of giving us more insights about what the existing applications are out there and what some potential flaws are regarding accessibility, so that we can get a better understanding of what needs to be addressed.  
+- This is a blog about the sociability app review, an accessibility app that helps disabled people find accessible cafés, bars, restaurants and social spaces. Sociability assesses different locations in various aspects including entrances & exits, toilet facilities...etc.  The author reviewed some pros and cons for sociability. Some pros include that this app has attractive and easy-to-use UI, with QR code integration and integrated map can give you an idea of places that you hadn’t considered. The cons are the map is glitchy and it requires consistent internet access. 
+- This is relevant for our project idea, in terms of giving us more insights about what the existing applications are out there and what some potential flaws are regarding accessibility, so that we can get a better understanding of what needs to be addressed.  
 - What I learned about this app is that it is UK-based, meaning that there are way less information to utilize outside UK. Venues on Sociability has pictures of entrances from different angle, as well as toilets and indoors. Another I noticed is that there is a last updated time for each venue to contribute users' judgements about this information. Finally, I noticed that there is no way for users to provide feedback to specific venues about their access resources. 
 
 
 ## Storyboard and Timeline (linked in doc below)
 - [Link to Google Docs of our storyboard and timeline](https://docs.google.com/document/d/1syC3va8nxZkmqfQjSYk9BAFi7Whnaho6xIWYTlRsBbA/edit?tab=t.0#heading=h.3hmdy4bshg4j)
+
+## Validation
+### For each of the following, state what your project’s level of compliance is, which should be one of:
+1. Supports: The functionality of the product has at least one method that meets the criterion without known defects or meets with equivalent facilitation.
+2. Partially Supports: Some functionality of the product does not meet the criterion (explain which)
+3. Does Not Support: The majority of product functionality does not meet the criterion (explain which)
+
+#### Success Criterion 4.1.2 - Name, Role, Value
+- Supports (as far as we can tell, using VoiceOver on Mac and going to form controls has all of the form controls listed. However, we may have missed some things since we aren't frequent screen reader users)
+
+#### Success criterion 2.4.3 - Focus Order
+- Supports (we were able to navigate the website with a screen reader, but we also may have missed things)
+
+#### Success criterion 1.4.10 - Reflow
+- Does not support (magnification under 200% cuts off some elements and doesn't even enable scrolling horizontally.)
+
+#### Success criterion 1.4.4 - Resize Text
+- Does not support (magnification under 200% cuts off some elements, as mentioned above)
+
+#### Success criterion 1.4.11 - Non textual contrast
+- Supports (we checked the contrast between icons and their backgrounds using the WAVE accessibility checker)
+
+#### Success criterion 1.3.1 - Info and Relationships
+- Partially supports (We marked it as partial because the website is missing some header levels, but still follows some good practices for Info and Relationships such as most of the headers being correct and having headers at all)
+
+#### How to comply with success criterion 1.1.1 - Non-text Content
+- ADD THIS
+
+#### How to comply with success criterion 1.3.4 - Orientation
+- ADD THIS
+
+#### How to comply with success criterion 4.1.3 - Status messages
+- Does not support (we don't use aria-live-regions, so passing status messages to assistive technologies won't be supported)
+
+#### Success criterion 1.4.3 - Contrast (Minimum)
+- Partial (satisfies minimum contrast but not enhanced): see UAR ID: GROUP-WAVE-03
+
+### What other validation did you do? What did you find worked or did not work?
+#### Tasks (assuming that the website interface is accessible for any user to use)
+1. Add a resource: add the existence of a microwave in the HUB, and add a picture
+- Adding the microwave works
+- Adding an image works when the image is viewed on the same device that added the photo, but not on another device because the image’s local path is saved in the spreadsheet
+
+2. Finding a location that satisfies multiple criteria: find a building with an accessible entrance with menstrual products
+- Assuming that our website is already populated with data, (for testing we inputted test data that shows Allen Library having both an accessible entrance and menstrual products), we were able to use the website’s search functionality to find out that the building satisfies both criteria
+- It’s important to note that the search functionality is an OR rather an AND, so buildings will show up that have any of the checked criteria. To find a building satisfying multiple criteria, look that there are icons highlighted in blue for all criteria you want to meet
+
+#### Other Limitations
+We also thought about certain limitations that our website still has:
+- There isn’t navigation to the actual location of a resource within the building
+- Photos: interface for entering a photo doesn’t allow for inputting a link to a photo that’s already publicly hosted… and generally, users will have to hold the responsibility of hosting their photo publicly
+- As mentioned on our UARs, there are some accessibility issues with the website’s interface
