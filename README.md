@@ -35,7 +35,7 @@ pnpm dev
 - [Link to First Person Account by TikToker msfridayology](https://www.tiktok.com/@msfridayology/video/7240634380065017089?lang=en&q=%23map%20%23accessibility&t=1771358539076)
 
 ## What are you proposing to do
-- We propose an access map system by taking a crowdsourcing approach and featuring immediate feedback. Specifically, the map we are creating allows any users (hopefully well-intentioned ones) to input the access resources they found on UW campus and mark it on the map. To ensure the correctness of the data and prevent outdated information, there will be time constraints putting on resources each individual user upload. When going over the time constraint, the access resources will be given warnings and other users have permissions to update with the latest information. 
+- We propose an access map system by taking a crowdsourcing approach and featuring immediate feedback. Specifically, the map we are creating allows any users (hopefully well-intentioned ones) to input the access resources they found on UW campus and add it to the building resources accordingly. To ensure the correctness of the data and prevent outdated information, there will be time constraints putting on resources each individual user upload. When going over the time constraint, the access resources will be given warnings and other users have permissions to update with the latest information. 
 
 
 # Project Details
