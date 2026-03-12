@@ -27,8 +27,20 @@ pnpm dev
 
 # Abstract
 ## Describe the general need (including who the user is, what activity they are doing, what environment they are in, what their goal/need is):
+### Original Version
 - There are many mobile apps providing accessibility resources for people with disabilities. One such type of app is access map. Some of them have demonstrated some success in helping people using wheelchairs navigate through the city. For instance, Sociability and accessibility features in Google Maps provide photos of places and access resource locations on the map. However, there are still some challenges remaining. One of the challenges is the information about access resources on those apps. Some information is outdated and wrong. Furthermore, users who contribute to an app (either with accessibility resources to be added to a location, or for larger-scale app design changes) are not always met with a timely response.
-- The users we are aiming for are the disabled community who attend or visit UW who are looking for accessibility information of the space that they are visiting (whenever they use mapping resources in their everyday lives). The goal is that users are able to see if these places are accessible for them to navigate around before they have to physically go to the location.
+- The users we are aiming for are people who need accessibility resource information around UW campus. They could use our platform whenever they use mapping resources in their everyday lives. The goal is that users are able to see if these places are accessible for them to navigate around before they have to physically go to the location.
+
+### Plain Language Version
+#### What Problem Are We Working On?
+- Access maps help disabled people find accessibility resources. Some access maps succeeded in helping wheel-chair users navigate the city. For example, Sociability and Google Maps show resource locations on a map. Sometimes, they also include photos of places. However, some challenges with those applications include:
+  - Wrong or outdated data
+    - Example: a user adds a new accessibility resource to a location
+  - Slow updates when users give feedback
+    - Example: a user provides feedback about a new feature they want on the app
+
+#### Who Is Our Audience?
+- The target users for our app are anyone in the UW community who needs accessibility resource information. For example, users could be students, faculties, or visitors. Our goal is for users to have accessibility information before arriving at a place.
 
 ## What First Person Account are you drawing from?
 - Our first person account (described in more depth below) focuses on how Google Maps falls short in providing up-to-date, accurate accessibility information. As such, we want our project to prioritize up-to-date accessibility information. We’ll accomplish this goal by crowdsourcing data with instant propagation of changes (ignore parallel issues for now), adding timestamps to accessibility information and displaying warnings when something hasn’t been updated recently.
@@ -100,7 +112,7 @@ pnpm dev
 ## Storyboard and Timeline (linked in doc below)
 - [Link to Google Docs of our storyboard and timeline](https://docs.google.com/document/d/1syC3va8nxZkmqfQjSYk9BAFi7Whnaho6xIWYTlRsBbA/edit?tab=t.0#heading=h.3hmdy4bshg4j)
 
-## Validation
+## Validation/ Accessibility Assessment
 ### For each of the following, state what your project’s level of compliance is, which should be one of:
 1. Supports: The functionality of the product has at least one method that meets the criterion without known defects or meets with equivalent facilitation.
 2. Partially Supports: Some functionality of the product does not meet the criterion (explain which)
@@ -125,10 +137,10 @@ pnpm dev
 - Partially supports (We marked it as partial because the website is missing some header levels, but still follows some good practices for Info and Relationships such as most of the headers being correct and having headers at all)
 
 #### How to comply with success criterion 1.1.1 - Non-text Content
-- ADD THIS
+- Not sure: we made an Ed post about this, so this is a placeholder until we hear back on guidance for how to approach this
 
 #### How to comply with success criterion 1.3.4 - Orientation
-- ADD THIS
+- Not sure: we made an Ed post about this, so this is a placeholder until we hear back on guidance for how to approach this
 
 #### How to comply with success criterion 4.1.3 - Status messages
 - Does not support (we don't use aria-live-regions, so passing status messages to assistive technologies won't be supported)
@@ -151,3 +163,27 @@ We also thought about certain limitations that our website still has:
 - There isn’t navigation to the actual location of a resource within the building
 - Photos: interface for entering a photo doesn’t allow for inputting a link to a photo that’s already publicly hosted… and generally, users will have to hold the responsibility of hosting their photo publicly
 - As mentioned on our UARs, there are some accessibility issues with the website’s interface
+
+## Learnings and Future Work
+### What Did We Learn From This Project?
+How to utilize AI coding agents to prototype and create efficiently
+How to focus in on the core purpose of a project
+How to scope a project
+How to use and troubleshoot with Git
+
+### Future Work For This Project
+Going forward, we hope that many aspects of our website could be iterated on and improved. We’ll split these into a couple categories: accessibility of our website, website design changes, and data collection and platform adoption. 
+
+#### Website/ Interface Accessibility
+First, in auditing our website, we found many parts of the interface that were inaccessible. If we had more time on this project, we’d like to fix these issues. Some examples of this include restructuring the website so that elements resize correctly under 200% magnification, having correct headers in the DOM and not skipping header levels, and having higher color contrast across the site to satisfy the WCAG AAA (Enhanced Color Contrast). We’d also like to do a more robust walkthrough of the website with a screen reader and with other ATs.
+
+#### Website Design Changes
+Second, our platform’s design could be improved upon in many ways. We built only a prototype of our idea in this project because we had to scope it for four weeks, but if we had more time, we would add many more features to the platform. Our original idea for this project was a map, but this project turned into more of a searchable list for accessibility resources. However, it could be cool to explore the idea of a map more fully.  We are interested in having an interactive map with accessibility resources that users can click on. Or, since we probably couldn’t implement a mapping app better than Google Maps (or another existing mapping platform), we could pitch our idea of adding an accessibility resources search function to an existing platform. Integrating maps into our platform could include both outdoor mapping (to get to a building) and/or indoor mapping (to navigate to a resource within a building). 
+Alternatively, we’re interested in exploring the idea of including “distance to a resource” as one of the search criteria. This would involve being able to calculate the distance between the user and all buildings that match their search criteria. This was a goal that we didn’t get to in this project.
+Another improvement for our platform would be to refine the filtering/ search process for finding accessibility resources. We’d be interested to poll potential users as a way to decide on which filter categories to include. There’s a balance between comprehensiveness and usability. On the one hand, we want to include categories that someone might find helpful, but on the other hand, having too many categories makes the site too crowded. Perhaps there’d be a way for a user to pre-define the categories they want when they sign up for the app so that there could be more options for a wide array of users without any individual user’s experience being overcrowded. 
+Additionally, we’d like to refine the process of our site’s warnings for possibly outdated data. Currently, we have a warning that shows up for possibly outdated data after a set amount of time. Ideally, we’d have this warning show up after different amounts of time depending on the volatility of the resource.
+We’d also like to iterate on the process of how users can interact with existing data. For example, if there’s a warning for potentially outdated data, a user should be able to confirm or deny the existence of that resource to reset the data’s last updated time and get rid of the warning. Or, if a user has additional information to add about an accessibility resource that’s already been logged, they should be able to edit the same resource entry. Or, if a user (maliciously or accidentally) inputs false data, there should be a process for reporting and correcting information by other users and/or the platform’s managers. 
+Two other improvements we’d like to make involve technical improvements to the site. First, the ability to upload pictures should be fixed. Currently, when a user uploads a photo, the local path of that photo is saved, so the photo can only be viewed from the same device as it was uploaded. We’d like to correct this process by storing the photo itself with the accessibility resource data. Additionally, we’d like to figure out the process of having users include ALT-text when they upload a photo. Second, we’d also like to improve upon the way that we store data. For this project, we used Google Sheets as a makeshift database. This is both insecure (because it’s a public document that anyone with the link could mess with) and likely not the best practice for storing data. Ideally, we’d use an actual database with proper security and permissions setup.
+
+#### Data Collection and Platform Adoption
+Third, we’d like to spend time on data collection and platform adoption. Our website relies on crowdsourced data, so the more users the site has, the more useful the platform becomes. We’d like to spend time promoting the site and encouraging users to input data and use the site. This would make the platform more helpful to other users and more accurate in terms of what data and experiences with accessibility resources are recorded.
